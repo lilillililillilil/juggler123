@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ジャグラー設定推測ツール</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <h1>設定推測ツール</h1>
+  </header>
+
+  <!-- ===== 入力（タップで入力） ===== -->
+  <section class="section">
+    <div class="section-title">（タップで入力）</div>
+
+    <form id="calcForm" onsubmit="return false;">
+      <div class="topbar">
+        <div class="topcell">
+          <div class="toplabel green">総ゲーム</div>
+          <input type="number" id="total_games" class="counter digital total" min="0" placeholder="0">
+        </div>
+
+        <div class="topcell">
+          <div class="toplabel red">BB</div>
+          <input type="number" id="big_count" class="counter digital big" min="0" placeholder="0">
+        </div>
+
+        <div class="topcell">
+          <div class="toplabel amber">RB</div>
+          <input type="number" id="reg_count" class="counter digital reg" min="0" placeholder="0">
+        </div>
+      </div>
+
+      <div class="machine-row">
+        <label class="machine-label">機種</label>
+        <select id="machine">
+          {% for machine in machines %}
+            <option value="{{ machine }}">{{ machine }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section id="resultArea" class="section" style="display:none;">
+    <div class="section-title">設定推測</div>
+
+    <!-- 画像みたいに “ゲージ+円グラフ” を同じカード内で2カラム -->
+    <div class="panel">
+      <div class="panel-grid">
+        <!-- 左：ゲージ -->
+        <div class="gauge-wrap">
+          <canvas id="gaugeChart" width="400" height="200"></canvas>
+
+          <div class="gauge-center">
+            <div class="gauge-value"><span id="expectedSetting"></span></div>
+            <div class="gauge-sub">期待設定</div>
+          </div>
+
+          <div class="mini-metrics">
+            <div class="mini">
+              <div class="mini-label">最も濃厚</div>
+              <div class="mini-value" id="mostSetting"></div>
+            </div>
+            <div class="mini">
+              <div class="mini-label">信頼度</div>
+              <div class="mini-value"><span id="mostPercent"></span>%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：円グラフ -->
+        <div class="pie-wrap">
+             <canvas id="pieChart" width="400" height="400"></canvas>
+
+            <div class="pie-list">
+            <ul id="listArea" class="setting-list"></ul>
+        </div>
+            
+
+        </div>
+      </div>
+
+    
+    </div>
+
+    
+
+  </section>
+
+  <p id="hint" class="hint">数字を入力すると自動で計算します</p>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+@font-face {
+  font-family: "DSEG7";
+  src: url("/static/fonts/DSEG7Modern-Bold.woff") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+  --bg:#0b0b0f;
+  --card:#15151c;
+  --card2:#101017;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --line:#2a2a33;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Yu Gothic","Meiryo",sans-serif;
+}
+
+.app{
+  max-width:520px;
+  margin:0 auto;
+  padding:14px;
+}
+
+.app-header h1{
+  margin:10px 0 14px;
+  text-align:center;
+  font-size:20px;
+  font-weight:800;
+}
+
+.section{ margin:10px 0 16px; }
+
+.section-title{
+  font-size:14px;
+  font-weight:700;
+  margin:10px 2px;
+  opacity:.9;
+}
+
+.hint{
+  text-align:center;
+  opacity:.7;
+  font-size:12px;
+  margin:10px 0 24px;
+}
+
+/* ===== 入力エリア ===== */
+
+.topbar{
+  background:var(--card);
+  border-radius:18px;
+  padding:12px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  gap:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+
+.topcell{
+  background:#1b1b24;
+  border-radius:16px;
+  padding:10px 10px 12px;
+  border:1px solid rgba(255,255,255,.04);
+}
+
+.toplabel{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.08em;
+  margin-bottom:6px;
+}
+
+.green{color:#22c55e;}
+.red{color:#ef4444;}
+.amber{color:#f59e0b;}
+
+.counter{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-bottom:2px solid rgba(255,255,255,.25);
+  padding:10px 4px;
+  outline:none;
+  box-shadow:none;
+  font-size:22px;
+  text-align:right;
+  transition:border-color .2s ease;
+}
+
+.counter:focus{
+  border-bottom-width:3px;
+}
+
+.counter.total{border-bottom-color:#22c55e;}
+.counter.big{border-bottom-color:#ef4444;}
+.counter.reg{border-bottom-color:#f59e0b;}
+
+.digital{
+  font-family:"DSEG7","Orbitron",monospace;
+  letter-spacing:1px;
+}
+
+.digital.total{color:#22c55e;text-shadow:0 0 8px rgba(34,197,94,.7);}
+.digital.big{color:#ef4444;text-shadow:0 0 8px rgba(239,68,68,.7);}
+.digital.reg{color:#f59e0b;text-shadow:0 0 8px rgba(245,158,11,.7);}
+
+.counter::placeholder{
+  color:rgba(255,255,255,.3);
+}
+
+/* 数値入力の矢印削除 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{
+  -webkit-appearance:none;
+  margin:0;
+}
+input[type="number"]{
+  -moz-appearance:textfield;
+}
+
+/* ===== 機種セレクト ===== */
+
+.machine-row{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:relative;
+}
+
+.machine-label{
+  font-size:12px;
+  color:var(--muted);
+  width:40px;
+}
+
+select#machine{
+  flex:1;
+  background:transparent;
+  color:#fff;
+  border:none;
+  border-bottom:2px solid rgba(255,255,255,.25);
+  padding:10px 28px 10px 4px;
+  font-size:18px;
+  font-weight:600;
+  outline:none;
+  appearance:none;
+}
+
+select#machine:focus{
+  border-bottom-color:#60a5fa;
+  border-bottom-width:3px;
+}
+
+.machine-row::after{
+  content:"▾";
+  position:absolute;
+  right:6px;
+  bottom:12px;
+  font-size:14px;
+  color:rgba(255,255,255,.6);
+  pointer-events:none;
+}
+
+select#machine option{
+  background:#111827;
+  color:#fff;
+}
+
+/* ===== 結果パネル ===== */
+
+.panel{
+  background:var(--card);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.04);
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+
+/* ゲージ */
+.gauge-wrap{
+  background:#1b1b24;
+  border-radius:16px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.04);
+  position:relative;
+}
+
+.gauge-center{
+  text-align:center;
+  margin-top:-6px;
+}
+
+.gauge-value{
+  font-size:44px;
+  font-weight:900;
+}
+
+.gauge-sub{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.mini-metrics{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.mini{
+  flex:1;
+  background:#101017;
+  border-radius:14px;
+  padding:10px;
+  border:1px solid rgba(255,255,255,.04);
+}
+
+.mini-label{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.mini-value{
+  font-size:16px;
+  font-weight:800;
+}
+
+/* 円グラフ */
+.pie-wrap{
+  background:#1b1b24;
+  border-radius:16px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.04);
+}
+
+.setting-list{
+  list-style:none;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px 10px;
+  font-size:13px;
+}
+
+.setting-list li{
+  display:flex;
+  justify-content:space-between;
+  opacity:.9;
+}
+
+.setting-list li.zero{opacity:.35;}
+.setting-list li.high{
+  font-weight:800;
+  color:#60a5fa;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width:380px){
+  .digital{font-size:20px;}
+  .gauge-value{font-size:40px;}
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+canvas {
+  max-width: 100%;
+  height: auto !important;
+  display: block;
+}
+
+.panel,
+.pie-wrap,
+.gauge-wrap {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.gauge-wrap,
+.pie-wrap {
+  height: 220px;   /* ← スマホで1画面に収める鍵 */
+}
+
+@media (min-width: 768px) {
+  .gauge-wrap,
+  .pie-wrap {
+    height: 300px; /* PCでは余裕 */
+  }
+}
+
+@media (max-width: 420px) {
+  .gauge-value {
+    font-size: 34px;
+  }
+
+  .mini-value {
+    font-size: 14px;
+  }
+
+  .section {
+    margin: 6px 0 10px;
+  }
+}
+
+/* ===== スマホ最適化 ===== */
+@media (max-width: 420px) {
+
+  /* ゲージ・円グラフの高さを圧縮 */
+  .gauge-wrap,
+  .pie-wrap {
+    height: 200px;
+    padding: 8px;
+  }
+
+  /* 中央の期待設定 数値を小さく */
+  .gauge-value {
+    font-size: 30px;
+  }
+
+  /* 最も濃厚 / 信頼度 を縦並びに */
+  .mini-metrics {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mini {
+    padding: 8px;
+  }
+
+  .mini-value {
+    font-size: 14px;
+  }
+
+  .mini-label {
+    font-size: 11px;
+  }
+}
+
+.pie-wrap { height: 240px; }
+.gauge-wrap { height: 240px; }
+
+@media (max-width:420px){
+  .pie-wrap, .gauge-wrap { height: 210px; }
+}
